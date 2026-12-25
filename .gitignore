@@ -10,3 +10,5 @@ __pycache__/
 instance/
 .pytest_cache/
 models/*.joblib
+dashboard/
+/app.py
