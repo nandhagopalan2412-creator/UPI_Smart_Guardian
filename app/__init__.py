@@ -14,4 +14,11 @@ def create_app():
     login_manager.init_app(app)
     csrf.init_app(app)
 
+    @login_manager.user_loader
+    def load_user(user_id):
+       return None
+
+    from app.main import main
+    app.register_blueprint(main)
+
     return app

@@ -1,0 +1,40 @@
+/* OnePocket Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    min-height: 100vh;
+}
+
+/* Main Content */
+main {
+    min-height: 70vh;
+}
+
+/* Navbar */
+.navbar-brand {
+    letter-spacing: 1px;
+}
+
+/* Flash Messages */
+.alert {
+    border-radius: 8px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    main.container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+}
