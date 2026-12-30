@@ -1,0 +1,168 @@
+OnePocket – Database Design
+
+1. Database Tables
+
+1. users
+2. wallets
+3. savings_goals
+4. spending_limits
+5. transactions
+6. ledger_entries
+7. merchants
+8. items
+9. variants
+10. carts
+11. cart_items
+12. orders
+13. order_items
+14. order_events
+15. notifications
+16. admin_audit
+17. expense_labels
+
+
+2. Database Naming Rules
+
+1. All table names must be plural.
+2. Use snake_case for table names.
+3. Every table must have an id as Primary Key.
+4. Every money column must end with _paise.
+5. All created_at timestamps must be stored in UTC.
+
+
+3. Spending Cap Decision
+
+1. Each user will have ONE daily spending cap.
+2. Each user will have ONE monthly spending cap.
+3. Both caps will count transfers and purchases together.
+
+
+4. Team Review
+
+Each module owner must review their related database tables
+and ask at least one question before coding begins.
+
+Review Status:
+- Table review: Pending
+- Team questions: Pending
+
+
+5. Table Definitions
+
+1. users
+- id
+- name
+- email (unique)
+- password_hash
+- role (customer/admin)
+- created_at
+
+2. wallets
+- id
+- user_id (unique)
+- balance_paise
+
+3. savings_goals
+- id
+- user_id
+- name
+- target_paise
+- reserved_paise
+
+4. spending_limits
+- id
+- user_id (unique)
+- daily_cap_paise
+- monthly_cap_paise
+
+5. transactions
+- id
+- request_id (unique)
+- reference (unique)
+- type (transfer/purchase/refund)
+- status (Completed/Failed)
+- created_at
+- category
+- description
+- related_txn_id (for refunds)
+
+6. ledger_entries
+- id
+- transaction_id
+- wallet_id
+- amount_paise (negative = money out, positive = money in)
+- created_at
+
+7. merchants
+- id
+- type (food/retail)
+- name
+- active
+
+8. items
+- id
+- merchant_id
+- name
+- price_paise
+- active
+
+9. variants
+- id
+- item_id
+- label (size/colour)
+- price_paise
+- stock (must be >= 0)
+
+10. carts
+- id
+- user_id
+- merchant_id
+
+11. cart_items
+- id
+- cart_id
+- item_id or variant_id
+- quantity (must be > 0)
+
+12. orders
+- id
+- buyer_id
+- merchant_id
+- payment_transaction_reference
+- address
+- status
+- created_at
+
+13. order_items
+- id
+- order_id
+- quantity
+- unit_price_paise (price at purchase time)
+
+14. order_events
+- id
+- order_id
+- status
+- actor
+- timestamp
+
+15. notifications
+- id
+- user_id
+- message
+- event_key
+- read_at
+- Unique: user_id + event_key
+
+16. admin_audit
+- id
+- admin_id
+- action
+- target
+- time
+
+17. expense_labels
+- id
+- transaction_id
+- predicted_category
+- corrected_category
